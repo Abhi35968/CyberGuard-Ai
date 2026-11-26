@@ -1,0 +1,30 @@
+[project]
+name = "cyberguard-ai-backend"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "pydantic>=2,<3",
+    "pydantic-settings>=2,<3",
+    "sqlalchemy>=2,<3",
+    "psycopg[binary]>=3,<4",
+    "alembic",
+    "python-multipart",
+    "httpx",
+    "cyclonedx-python-lib[validation]>=11,<12",
+    "packageurl-python>=0.17,<2",
+    "semver>=3,<4",
+    "packaging>=26,<27",
+    "networkx>=3.5,<4",
+    "langgraph>=1.1,<2",
+]
+
+[dependency-groups]
+dev = ["pytest", "pytest-asyncio"]
+ml = ["cvss>=3.6,<4", "numpy>=2,<3", "scikit-learn>=1.7,<2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_default_fixture_loop_scope = "function"

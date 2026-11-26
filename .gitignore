@@ -1,0 +1,73 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.npmrc
+.pypirc
+.netrc
+.aws/
+.ssh/
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+
+# Local editor and tooling files
+.idea/
+.vscode/
+.codex/
+.agents/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+
+# Python
+.venv/
+.uv-python/
+.uv-cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Node
+node_modules/
+.npm-cache/
+dist/
+*.tsbuildinfo
+playwright-report/
+test-results/
+
+# Local experiment outputs, database files, and backups
+.ml-data/
+.ml-output/
+*.joblib
+*.pickle
+*.pkl
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.db-wal
+*.db-shm
+*.dump
+*.sql.gz
+backups/
+compose.override.yaml
+compose.override.yml
+
+# Keep curated example SBOMs and exclude local SBOM exports
+*.cdx.json
+*.cdx.xml
+bom.json
+sbom.json
+!/fixtures/sboms/*.cdx.json

@@ -1,0 +1,75 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "bom-ref": "storefront",
+      "name": "storefront",
+      "version": "1.0.0",
+      "purl": "pkg:npm/storefront@1.0.0"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "ui-kit",
+      "name": "ui-kit",
+      "version": "2.3.0",
+      "purl": "pkg:npm/%40demo/ui-kit@2.3.0",
+      "group": "@demo",
+      "scope": "required",
+      "supplier": {
+        "name": "Demo Engineering"
+      },
+      "description": "Storefront components",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "react",
+      "name": "react",
+      "version": "19.2.0",
+      "purl": "pkg:npm/react@19.2.0",
+      "scope": "required"
+    },
+    {
+      "type": "library",
+      "bom-ref": "helper",
+      "name": "helper",
+      "version": "1.1.0",
+      "purl": "pkg:npm/helper@1.1.0",
+      "scope": "optional"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "storefront",
+      "dependsOn": [
+        "ui-kit",
+        "react"
+      ]
+    },
+    {
+      "ref": "ui-kit",
+      "dependsOn": [
+        "helper"
+      ]
+    },
+    {
+      "ref": "react",
+      "dependsOn": []
+    },
+    {
+      "ref": "helper",
+      "dependsOn": []
+    }
+  ]
+}

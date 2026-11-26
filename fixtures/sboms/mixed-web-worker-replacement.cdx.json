@@ -1,0 +1,23 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 2,
+  "metadata": {
+    "component": {"type":"application", "bom-ref":"web-worker", "name":"web-worker", "version":"1.1.0"}
+  },
+  "components": [
+    {"type":"library", "bom-ref":"js-lodash", "name":"lodash", "version":"4.17.21", "purl":"pkg:npm/lodash@4.17.21", "scope":"required",
+      "properties": [{"name":"cyberguard:npm:constraint", "value":"^4.17.0"}]},
+    {"type":"library", "bom-ref":"py-jinja", "name":"Jinja2", "version":"3.1.5", "purl":"pkg:pypi/jinja2@3.1.5", "scope":"required",
+      "properties": [{"name":"cyberguard:pypi:constraint", "value":">=3.1,<4"}]},
+    {"type":"library", "bom-ref":"py-markupsafe", "name":"MarkupSafe", "version":"3.0.2", "purl":"pkg:pypi/markupsafe@3.0.2", "scope":"required"},
+    {"type":"library", "bom-ref":"js-babel", "name":"core", "version":"7.24.0", "purl":"pkg:npm/%40babel/core@7.24.0", "scope":"required"}
+  ],
+  "dependencies": [
+    {"ref":"web-worker", "dependsOn":["js-babel","py-jinja","py-markupsafe"]},
+    {"ref":"js-babel", "dependsOn":["js-lodash"]},
+    {"ref":"js-lodash", "dependsOn":[]},
+    {"ref":"py-jinja", "dependsOn":["py-markupsafe"]},
+    {"ref":"py-markupsafe", "dependsOn":[]}
+  ]
+}

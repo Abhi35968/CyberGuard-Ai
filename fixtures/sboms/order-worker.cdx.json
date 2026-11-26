@@ -1,0 +1,49 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "bom-ref": "order-worker",
+      "name": "order-worker",
+      "version": "1.0.0",
+      "purl": "pkg:npm/order-worker@1.0.0"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "lodash",
+      "name": "lodash",
+      "version": "4.17.20",
+      "purl": "pkg:npm/lodash@4.17.20",
+      "scope": "required"
+    },
+    {
+      "type": "library",
+      "bom-ref": "tslib",
+      "name": "tslib",
+      "version": "2.8.1",
+      "purl": "pkg:npm/tslib@2.8.1",
+      "scope": "required"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "order-worker",
+      "dependsOn": [
+        "lodash",
+        "tslib"
+      ]
+    },
+    {
+      "ref": "lodash",
+      "dependsOn": []
+    },
+    {
+      "ref": "tslib",
+      "dependsOn": []
+    }
+  ]
+}

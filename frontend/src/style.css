@@ -1,0 +1,162 @@
+:root {
+  color-scheme: dark;
+  font-family: Geist, system-ui, sans-serif;
+  background: #0d151d;
+  color: #eaf0f5;
+  accent-color: #81dcc1;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input, select, textarea { font: inherit; }
+
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  border-bottom: 1px solid #2c3a49;
+  padding: 1rem max(1.25rem, calc((100vw - 70rem) / 2));
+  font-size: 1rem;
+  font-weight: 720;
+}
+
+.brand-mark {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 2px solid #81dcc1;
+  border-radius: 0.2rem;
+  transform: rotate(45deg);
+}
+
+main { width: min(70rem, calc(100% - 2.5rem)); margin: 2.75rem auto 4rem; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.4rem); letter-spacing: -0.055em; line-height: 1.04; }
+h2 { font-size: 1.18rem; letter-spacing: -0.02em; }
+h3 { font-size: 1rem; }
+p, small, .muted, dt { color: #aebfce; }
+.intro { margin: 0.8rem 0 1.8rem; line-height: 1.6; }
+
+.workspace { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.card { min-width: 0; border: 1px solid #30404e; border-radius: 0.85rem; background: #151f2a; padding: 1.2rem; }
+.card h2 { margin-bottom: 1.1rem; }
+fieldset { display: grid; gap: 0.95rem; min-width: 0; padding: 0; margin: 0; border: 0; }
+label { display: grid; gap: 0.35rem; align-content: start; font-size: 0.88rem; font-weight: 620; }
+label span { display: inline; font-weight: 400; }
+.form-row { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0.75rem; }
+input:not([type='checkbox']), select, textarea {
+  min-width: 0;
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid #43566a;
+  border-radius: 0.4rem;
+  background: #101923;
+  color: inherit;
+}
+textarea { resize: vertical; }
+.checkbox { display: flex; align-items: center; gap: 0.5rem; }
+.checkbox input { margin: 0; }
+.upload-field { padding: 0.9rem; border: 1px dashed #4f647a; border-radius: 0.55rem; background: #101923; }
+.upload-field input { margin: 0.25rem 0; }
+.upload-field small { font-weight: 400; line-height: 1.4; }
+
+button {
+  justify-self: start;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid transparent;
+  border-radius: 0.45rem;
+  background: #81dcc1;
+  color: #09231e;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { filter: brightness(1.12); }
+button:disabled { opacity: 0.5; cursor: default; }
+button.secondary { background: #1d2c3a; border-color: #465a6e; color: inherit; }
+:focus-visible { outline: 2px solid #99e8d0; outline-offset: 3px; }
+.error { color: #ffbcba; margin-top: 0.75rem; }
+.application-context, .inventory-meta, .filename { font-size: 0.85rem; line-height: 1.5; }
+
+.inventory { margin-top: 2rem; }
+.inventory-heading { display: flex; align-items: start; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.filename { margin-top: 0.3rem; overflow-wrap: anywhere; }
+.scan-status { background: #203a35; color: #a3e5cc; padding: 0.3rem 0.55rem; border-radius: 0.35rem; font-size: 0.82rem; text-transform: capitalize; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.65rem; margin: 0 0 0.7rem; }
+.metrics div { background: #151f2a; border: 1px solid #30404e; border-radius: 0.55rem; padding: 0.65rem 0.8rem; }
+dt { font-size: 0.8rem; }
+dd { margin: 0.25rem 0 0; font-size: 1.3rem; font-weight: 720; }
+.warnings { border-left: 2px solid #e8bd73; padding: 0.6rem 0.8rem; margin-top: 0.6rem; background: #26231e; }
+.warnings ul { margin: 0.4rem 0 0; padding-left: 1.25rem; }
+.table-card { margin-top: 0.9rem; }
+.table-card h3 { margin-bottom: 0.6rem; }
+.table-wrap { overflow: auto; }
+table { border-collapse: collapse; text-align: left; width: 100%; font-size: 0.88rem; }
+th, td { border-bottom: 1px solid #30404e; padding: 0.6rem 0.45rem; vertical-align: top; }
+thead th { white-space: nowrap; color: #aebfce; }
+td code { overflow-wrap: anywhere; }
+th small { display: block; font-weight: 400; }
+.pagination { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.75rem; font-size: 0.85rem; }
+
+.saved-scans { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #30404e; }
+.analysis-card { margin-top: 1rem; }
+.analysis-heading { display: flex; align-items: start; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+.analysis-status { margin-top: 0.45rem; font-size: 0.85rem; }
+.analysis-metrics { margin-top: 1rem; }
+.analysis-metrics dd { font-size: 1.05rem; }
+.analysis-card .table-wrap, .analysis-empty { margin-top: 0.9rem; }
+.severity { display: inline-block; border-radius: 0.35rem; padding: 0.2rem 0.45rem; color: #ccd7e2; background: #283b4e; text-transform: capitalize; }
+.severity-critical, .severity-high { color: #ffd1cc; background: #512d2f; }
+.severity-medium { color: #ffdf9e; background: #47381d; }
+.severity-low { color: #b7e5d1; background: #264537; }
+.evidence-panel { margin-top: 1rem; border-top: 1px solid #43566a; padding-top: 1rem; }
+.evidence-panel h4, .finding-fixes { margin: 0.55rem 0; }
+.evidence-panel details { margin-top: 0.5rem; }
+.advisory-text { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 0.5rem; }
+.evidence-list { padding: 0; margin: 0.6rem 0 0; list-style: none; display: grid; gap: 0.5rem; }
+.evidence-list li { padding: 0.6rem; border: 1px solid #43566a; border-radius: 0.4rem; font-size: 0.85rem; }
+.evidence-list a { color: #9ce9d1; }
+.evidence-panel pre { max-height: 18rem; overflow: auto; padding: 0.5rem; background: #101923; }
+.risk-ranking { margin-top: 1.15rem; padding: 1rem; border: 1px solid #43566a; border-radius: 0.55rem; background: #111e28; }
+.risk-ranking h4, .risk-detail h5 { margin: 0; }
+.risk-detail h5 { margin-top: 0.85rem; font-size: 0.9rem; }
+.priority-label { text-transform: capitalize; }
+.sort-button { padding: 0.23rem 0.35rem; color: #d2efe7; background: #233440; font-size: inherit; }
+.risk-explanation { margin: 0.55rem 0; line-height: 1.55; color: #e4edf3; }
+.dependency-path { display: flex; gap: 0.4rem; flex-wrap: wrap; list-style: none; margin: 0.55rem 0; padding: 0; }
+.dependency-path li { display: inline-flex; align-items: center; gap: 0.4rem; min-width: 0; max-width: 100%; }
+.path-node { padding: 0.3rem 0.45rem; border: 1px solid #3f655e; border-radius: 0.35rem; background: #182d2e; overflow-wrap: anywhere; }
+.path-node small { display: inline; margin-left: 0.2rem; }
+.path-arrow { color: #81dcc1; }
+.affected-applications { padding-left: 1.25rem; margin: 0.35rem 0; }
+.assessment-history { margin-top: 0.75rem; max-width: 30rem; }
+.ml-insights { margin-top: 1rem; padding: 0.85rem 1rem; background: #111e28; border: 1px solid #43566a; border-radius: 0.55rem; }
+.ml-insights > summary { cursor: pointer; font-weight: 670; }
+.ml-insights h4 { margin: 1rem 0 0.25rem; }
+.ml-status { color: #ffdf9e; margin-top: 0.6rem; font-weight: 650; }
+.ml-notes { margin: 0.45rem 0; padding-left: 1.15rem; color: #aebfce; font-size: 0.88rem; line-height: 1.45; }
+.investigation-panel { margin-top: 1rem; padding: 1rem; border: 1px solid #43566a; border-radius: 0.55rem; background: #111e28; }
+.investigation-panel h4 { margin: 0 0 0.35rem; }
+.case-actions, .case-history, .case-review, .case-report { margin-top: 1rem; }
+.case-buttons { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.case-actions .case-buttons { margin-top: 0.55rem; }
+.case-status { margin-top: 0.6rem; font-weight: 700; color: #9ce9d1; }
+.case-specialist, .case-evidence { margin-top: 0.55rem; border: 1px solid #43566a; border-radius: 0.35rem; padding: 0.6rem; overflow-wrap: anywhere; }
+.case-specialist summary, .case-evidence summary { cursor: pointer; }
+.case-specialist > p, .case-evidence > p { margin-top: 0.4rem; }
+.case-specialist pre { max-height: 18rem; overflow: auto; padding: 0.5rem; background: #101923; }
+.case-metrics { display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 0.45rem 0; }
+.case-claims { margin-top: 1rem; }
+.case-claims li + li { margin-top: 0.4rem; }
+.case-citations { display: flex; flex-wrap: wrap; gap: 0.25rem 0.7rem; margin-top: 0.2rem; overflow-wrap: anywhere; font-size: 0.78rem; }
+.case-citations a, .case-evidence a { color: #9ce9d1; }
+.case-review { display: grid; gap: 0.65rem; padding-top: 0.85rem; border-top: 1px solid #43566a; }
+
+@media (max-width: 45rem) {
+  main { margin-top: 1.8rem; }
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+}
+.monitoring-card { margin-top: 1rem; }
+.monitoring-card > summary { cursor: pointer; font-weight: 700; }
+.monitoring-card form { margin-block: 1rem; }
+.monitoring-values { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; }
+.monitoring-values pre { overflow: auto; margin-block: .25rem .75rem; }

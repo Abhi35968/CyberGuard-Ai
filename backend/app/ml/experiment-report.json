@@ -1,0 +1,657 @@
+{
+  "version": "cg-kev90-epss4-1.0",
+  "trained_at": "2026-11-25T20:14:25.732606+00:00",
+  "status": "offline_evaluation",
+  "available": false,
+  "target": "Addition to the pinned CISA KEV catalog within the next 90 days",
+  "validated_epss_version": "v2025.03.14",
+  "horizon_days": 90,
+  "features": {
+    "epss": "EPSS on the prediction date",
+    "epss_percentile": "FIRST percentile on the prediction date",
+    "epss_previous": "EPSS from the preceding monthly snapshot",
+    "epss_delta": "Current EPSS minus preceding snapshot EPSS",
+    "cvss": "Base score from the initial NVD receipt event, using a v3 or v4 vector",
+    "nvd_age_days": "Calendar days since the first observed NVD receipt event"
+  },
+  "partitions": {
+    "train": {
+      "rows": 23468,
+      "positive": 15,
+      "negative": 23453,
+      "start": "2025-06-01",
+      "end": "2025-11-01",
+      "missing": {
+        "epss": 0,
+        "epss_percentile": 0,
+        "epss_previous": 0,
+        "epss_delta": 0,
+        "cvss": 6475,
+        "nvd_age_days": 1
+      }
+    },
+    "embargo": {
+      "rows": 7147,
+      "positive": 3,
+      "negative": 7144,
+      "start": "2025-12-01",
+      "end": "2026-01-01",
+      "missing": {
+        "epss": 0,
+        "epss_percentile": 0,
+        "epss_previous": 0,
+        "epss_delta": 0,
+        "cvss": 2459,
+        "nvd_age_days": 0
+      }
+    },
+    "test": {
+      "rows": 20663,
+      "positive": 12,
+      "negative": 20651,
+      "start": "2026-02-01",
+      "end": "2026-05-01",
+      "missing": {
+        "epss": 0,
+        "epss_percentile": 0,
+        "epss_previous": 0,
+        "epss_delta": 0,
+        "cvss": 6693,
+        "nvd_age_days": 0
+      }
+    }
+  },
+  "exclusions": {
+    "duplicate_source_rows": 0,
+    "already_in_kev": 142,
+    "missing_prediction_snapshot_row": 64,
+    "censored": 5758
+  },
+  "label_cutoff": "2026-08-13",
+  "kev_commit": "9f0c5cb0ba6c91737932f0d6a58aa6059c559dfd",
+  "dataset_sha256": "efddf782487b28b72f3f9b8d86de4592b7fde8ea09311c85d76df82997251e6c",
+  "review_budget_per_month": 100,
+  "evaluation": {
+    "cvss_only": {
+      "roc_auc": 0.645535728697561,
+      "average_precision": 0.0025071422616033895,
+      "pr_auc": 0.0020702925781114928,
+      "precision": 0.0075,
+      "recall": 0.25,
+      "f1": 0.014563106796116505,
+      "confusion_matrix": [
+        [
+          20254,
+          397
+        ],
+        [
+          9,
+          3
+        ]
+      ],
+      "precision_at_k": 0.0075,
+      "recall_at_k": 0.25,
+      "ndcg_at_k": 0.053607570215675,
+      "mrr": 0.014884328660562354,
+      "monthly": [
+        {
+          "date": "2026-02-01",
+          "observations": 5442,
+          "positives": 4,
+          "reviewed": 100,
+          "true_positives": 1,
+          "ndcg_at_k": 0.08035849674662018,
+          "reciprocal_rank": 0.03571428571428571
+        },
+        {
+          "date": "2026-03-01",
+          "observations": 4299,
+          "positives": 3,
+          "reviewed": 100,
+          "true_positives": 1,
+          "ndcg_at_k": 0.07283607660460142,
+          "reciprocal_rank": 0.011627906976744186
+        },
+        {
+          "date": "2026-04-01",
+          "observations": 4618,
+          "positives": 4,
+          "reviewed": 100,
+          "true_positives": 1,
+          "ndcg_at_k": 0.061235707511478374,
+          "reciprocal_rank": 0.012195121951219513
+        },
+        {
+          "date": "2026-05-01",
+          "observations": 6304,
+          "positives": 1,
+          "reviewed": 100,
+          "true_positives": 0,
+          "ndcg_at_k": 0.0,
+          "reciprocal_rank": 0
+        }
+      ]
+    },
+    "cvss_epss_kev": {
+      "roc_auc": 0.6573107839814052,
+      "average_precision": 0.07655650289421849,
+      "pr_auc": 0.049285894062425846,
+      "precision": 0.0075,
+      "recall": 0.25,
+      "f1": 0.014563106796116505,
+      "confusion_matrix": [
+        [
+          20254,
+          397
+        ],
+        [
+          9,
+          3
+        ]
+      ],
+      "precision_at_k": 0.0075,
+      "recall_at_k": 0.25,
+      "ndcg_at_k": 0.19378484914395136,
+      "mrr": 0.3777449515115549,
+      "monthly": [
+        {
+          "date": "2026-02-01",
+          "observations": 5442,
+          "positives": 4,
+          "reviewed": 100,
+          "true_positives": 1,
+          "ndcg_at_k": 0.24630238874073,
+          "reciprocal_rank": 0.5
+        },
+        {
+          "date": "2026-03-01",
+          "observations": 4299,
+          "positives": 3,
+          "reviewed": 100,
+          "true_positives": 1,
+          "ndcg_at_k": 0.46927872602275644,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "date": "2026-04-01",
+          "observations": 4618,
+          "positives": 4,
+          "reviewed": 100,
+          "true_positives": 1,
+          "ndcg_at_k": 0.059558281812319085,
+          "reciprocal_rank": 0.010752688172043012
+        },
+        {
+          "date": "2026-05-01",
+          "observations": 6304,
+          "positives": 1,
+          "reviewed": 100,
+          "true_positives": 0,
+          "ndcg_at_k": 0.0,
+          "reciprocal_rank": 0.0002271178741766977
+        }
+      ]
+    },
+    "cg_risk_neutral_context": {
+      "roc_auc": 0.6561385243652447,
+      "average_precision": 0.07093871822787115,
+      "pr_auc": 0.04442792149379664,
+      "precision": 0.0075,
+      "recall": 0.25,
+      "f1": 0.014563106796116505,
+      "confusion_matrix": [
+        [
+          20254,
+          397
+        ],
+        [
+          9,
+          3
+        ]
+      ],
+      "precision_at_k": 0.0075,
+      "recall_at_k": 0.25,
+      "ndcg_at_k": 0.1938199831241454,
+      "mrr": 0.3777744298624131,
+      "monthly": [
+        {
+          "date": "2026-02-01",
+          "observations": 5442,
+          "positives": 4,
+          "reviewed": 100,
+          "true_positives": 1,
+          "ndcg_at_k": 0.24630238874073,
+          "reciprocal_rank": 0.5
+        },
+        {
+          "date": "2026-03-01",
+          "observations": 4299,
+          "positives": 3,
+          "reviewed": 100,
+          "true_positives": 1,
+          "ndcg_at_k": 0.46927872602275644,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "date": "2026-04-01",
+          "observations": 4618,
+          "positives": 4,
+          "reviewed": 100,
+          "true_positives": 1,
+          "ndcg_at_k": 0.059698817733095176,
+          "reciprocal_rank": 0.010869565217391304
+        },
+        {
+          "date": "2026-05-01",
+          "observations": 6304,
+          "positives": 1,
+          "reviewed": 100,
+          "true_positives": 0,
+          "ndcg_at_k": 0.0,
+          "reciprocal_rank": 0.00022815423226100844
+        }
+      ]
+    },
+    "epss_only": {
+      "roc_auc": 0.5449978209287687,
+      "average_precision": 0.041386583244503374,
+      "pr_auc": 0.026632779891310146,
+      "precision": 0.0075,
+      "recall": 0.25,
+      "f1": 0.014563106796116505,
+      "confusion_matrix": [
+        [
+          20254,
+          397
+        ],
+        [
+          9,
+          3
+        ]
+      ],
+      "precision_at_k": 0.0075,
+      "recall_at_k": 0.25,
+      "ndcg_at_k": 0.15885351253555036,
+      "mrr": 0.25042442858346137,
+      "monthly": [
+        {
+          "date": "2026-02-01",
+          "observations": 5442,
+          "positives": 4,
+          "reviewed": 100,
+          "true_positives": 1,
+          "ndcg_at_k": 0.24630238874073,
+          "reciprocal_rank": 0.5
+        },
+        {
+          "date": "2026-03-01",
+          "observations": 4299,
+          "positives": 3,
+          "reviewed": 100,
+          "true_positives": 2,
+          "ndcg_at_k": 0.38911166140147146,
+          "reciprocal_rank": 0.5
+        },
+        {
+          "date": "2026-04-01",
+          "observations": 4618,
+          "positives": 4,
+          "reviewed": 100,
+          "true_positives": 0,
+          "ndcg_at_k": 0.0,
+          "reciprocal_rank": 0.0010224948875255625
+        },
+        {
+          "date": "2026-05-01",
+          "observations": 6304,
+          "positives": 1,
+          "reviewed": 100,
+          "true_positives": 0,
+          "ndcg_at_k": 0.0,
+          "reciprocal_rank": 0.0006752194463200541
+        }
+      ]
+    },
+    "logistic_regression": {
+      "roc_auc": 0.6149863606282182,
+      "average_precision": 0.10282839693203931,
+      "pr_auc": 0.09871889673544183,
+      "precision": 0.0075,
+      "recall": 0.25,
+      "f1": 0.014563106796116505,
+      "confusion_matrix": [
+        [
+          20254,
+          397
+        ],
+        [
+          9,
+          3
+        ]
+      ],
+      "precision_at_k": 0.0075,
+      "recall_at_k": 0.25,
+      "ndcg_at_k": 0.2412229080405382,
+      "mrr": 0.5009067729130318,
+      "monthly": [
+        {
+          "date": "2026-02-01",
+          "observations": 5442,
+          "positives": 4,
+          "reviewed": 100,
+          "true_positives": 1,
+          "ndcg_at_k": 0.3903800499921017,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "date": "2026-03-01",
+          "observations": 4299,
+          "positives": 3,
+          "reviewed": 100,
+          "true_positives": 2,
+          "ndcg_at_k": 0.5745115821700512,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "date": "2026-04-01",
+          "observations": 4618,
+          "positives": 4,
+          "reviewed": 100,
+          "true_positives": 0,
+          "ndcg_at_k": 0.0,
+          "reciprocal_rank": 0.0031645569620253164
+        },
+        {
+          "date": "2026-05-01",
+          "observations": 6304,
+          "positives": 1,
+          "reviewed": 100,
+          "true_positives": 0,
+          "ndcg_at_k": 0.0,
+          "reciprocal_rank": 0.00046253469010175765
+        }
+      ],
+      "brier": 0.0005687611506705731,
+      "calibration": [
+        {
+          "count": 4133,
+          "mean_score": 2.1271111227136002e-05,
+          "observed_rate": 0.00024195499637067505
+        },
+        {
+          "count": 4133,
+          "mean_score": 4.521509975072791e-05,
+          "observed_rate": 0.0007258649891120251
+        },
+        {
+          "count": 4133,
+          "mean_score": 7.363753862558498e-05,
+          "observed_rate": 0.0004839099927413501
+        },
+        {
+          "count": 4132,
+          "mean_score": 0.00015818128045623026,
+          "observed_rate": 0.000484027105517909
+        },
+        {
+          "count": 4132,
+          "mean_score": 0.0023423436165983615,
+          "observed_rate": 0.000968054211035818
+        }
+      ]
+    },
+    "random_forest": {
+      "roc_auc": 0.5944223847109906,
+      "average_precision": 0.025239030476280053,
+      "pr_auc": 0.017447677653372788,
+      "precision": 0.0075,
+      "recall": 0.25,
+      "f1": 0.014563106796116505,
+      "confusion_matrix": [
+        [
+          20254,
+          397
+        ],
+        [
+          9,
+          3
+        ]
+      ],
+      "precision_at_k": 0.0075,
+      "recall_at_k": 0.25,
+      "ndcg_at_k": 0.19285535003268894,
+      "mrr": 0.37537551163077765,
+      "monthly": [
+        {
+          "date": "2026-02-01",
+          "observations": 5442,
+          "positives": 4,
+          "reviewed": 100,
+          "true_positives": 1,
+          "ndcg_at_k": 0.3903800499921017,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "date": "2026-03-01",
+          "observations": 4299,
+          "positives": 3,
+          "reviewed": 100,
+          "true_positives": 2,
+          "ndcg_at_k": 0.3810413501386541,
+          "reciprocal_rank": 0.5
+        },
+        {
+          "date": "2026-04-01",
+          "observations": 4618,
+          "positives": 4,
+          "reviewed": 100,
+          "true_positives": 0,
+          "ndcg_at_k": 0.0,
+          "reciprocal_rank": 0.0012594458438287153
+        },
+        {
+          "date": "2026-05-01",
+          "observations": 6304,
+          "positives": 1,
+          "reviewed": 100,
+          "true_positives": 0,
+          "ndcg_at_k": 0.0,
+          "reciprocal_rank": 0.00024260067928190198
+        }
+      ],
+      "brier": 0.0005790886245094574,
+      "calibration": [
+        {
+          "count": 4133,
+          "mean_score": 0.0,
+          "observed_rate": 0.0007258649891120251
+        },
+        {
+          "count": 4133,
+          "mean_score": 0.0,
+          "observed_rate": 0.0004839099927413501
+        },
+        {
+          "count": 4133,
+          "mean_score": 8.45398402160509e-06,
+          "observed_rate": 0.0
+        },
+        {
+          "count": 4132,
+          "mean_score": 9.119187367182212e-05,
+          "observed_rate": 0.000484027105517909
+        },
+        {
+          "count": 4132,
+          "mean_score": 0.002875987023808375,
+          "observed_rate": 0.0012100677637947724
+        }
+      ]
+    },
+    "training_prevalence_brier": 0.0005804143416923001
+  },
+  "feature_importance": {
+    "logistic_regression": [
+      {
+        "feature": "epss_percentile",
+        "value": 0.9497074918276311
+      },
+      {
+        "feature": "cvss",
+        "value": 0.8153927448722244
+      },
+      {
+        "feature": "nvd_age_days",
+        "value": 0.30396999060299923
+      },
+      {
+        "feature": "missingindicator_cvss",
+        "value": -0.09594118395382915
+      },
+      {
+        "feature": "epss_previous",
+        "value": -0.03363265387870114
+      },
+      {
+        "feature": "epss_delta",
+        "value": 0.029674789479801643
+      },
+      {
+        "feature": "missingindicator_nvd_age_days",
+        "value": -0.004793720436597654
+      },
+      {
+        "feature": "epss",
+        "value": -0.0013059806125192974
+      }
+    ],
+    "random_forest": [
+      {
+        "feature": "epss_percentile",
+        "value": 0.28365026638540325
+      },
+      {
+        "feature": "epss",
+        "value": 0.2566216407356009
+      },
+      {
+        "feature": "epss_delta",
+        "value": 0.2275328014526677
+      },
+      {
+        "feature": "epss_previous",
+        "value": 0.12168561573858958
+      },
+      {
+        "feature": "cvss",
+        "value": 0.06609183515803195
+      },
+      {
+        "feature": "nvd_age_days",
+        "value": 0.0429974111536818
+      },
+      {
+        "feature": "missingindicator_cvss",
+        "value": 0.001420429376024909
+      },
+      {
+        "feature": "missingindicator_nvd_age_days",
+        "value": 0.0
+      }
+    ]
+  },
+  "preprocessing": {
+    "logistic_regression": {
+      "training_imputation": "median",
+      "medians": [
+        0.00039,
+        0.11076,
+        0.00034,
+        4.999999999999997e-05,
+        6.7,
+        47.0
+      ],
+      "transformed_columns": [
+        "epss",
+        "epss_percentile",
+        "epss_previous",
+        "epss_delta",
+        "cvss",
+        "nvd_age_days",
+        "missingindicator_cvss",
+        "missingindicator_nvd_age_days"
+      ],
+      "standardized": true,
+      "classifier_parameters": {
+        "C": 1,
+        "class_weight": null,
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": 0.0,
+        "max_iter": 800,
+        "n_jobs": null,
+        "penalty": "deprecated",
+        "random_state": 612,
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    "random_forest": {
+      "training_imputation": "median",
+      "medians": [
+        0.00039,
+        0.11076,
+        0.00034,
+        4.999999999999997e-05,
+        6.7,
+        47.0
+      ],
+      "transformed_columns": [
+        "epss",
+        "epss_percentile",
+        "epss_previous",
+        "epss_delta",
+        "cvss",
+        "nvd_age_days",
+        "missingindicator_cvss",
+        "missingindicator_nvd_age_days"
+      ],
+      "standardized": false,
+      "classifier_parameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": 7,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 60,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 120,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 612,
+        "verbose": 0,
+        "warm_start": false
+      }
+    }
+  },
+  "software": {
+    "sklearn": "1.9.1",
+    "numpy": "2.5.5",
+    "seed": 612
+  },
+  "deployment_notes": [
+    "Evaluation used EPSS v4. The current FIRST feed uses v5.",
+    "Live findings lack the validated historical cohort and matched point-in-time feature inputs.",
+    "The temporal holdout contains 12 observed KEV additions. This limits confidence in model comparisons and calibration.",
+    "The outcome is KEV catalog addition. Organizational impact and incident outcomes require separate labels."
+  ]
+}
